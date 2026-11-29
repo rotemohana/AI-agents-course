@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.docx
+~$*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+node_modules/
