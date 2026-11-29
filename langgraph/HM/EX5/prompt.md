@@ -487,6 +487,78 @@ H. Repository context: this project folder is langgraph/HM/EX5 inside a single c
    langgraph/HM/EX5/inventory_agent.ipynb with placeholders for the GitHub user, repository
    and branch. Do not run any git commands.
 
+[UPDATED / v11 – 2026-11-29]: Recorded the request to document completed live Colab runs and audit their observed results.
+
+## Live results documentation request
+
+All live Colab runs are complete: five scenarios, clock advancement/receipt, runtime-restart
+persistence, and (if run) the rollback-only cap demonstration. The raw outputs, run_ids,
+thread_ids and my notes are in colab_run_log.md.
+
+1. Fill SCENARIO_REPORT.md for each scenario from colab_run_log.md and inventory_run_audit
+   (read-only) only: evidence read, tools called, quantities and costs, database changes,
+   acceptance checks as observed (including FAIL/PARTIAL), and limitations. Never replace an
+   observed failure with an expected result.
+2. Add a short cross-scenario findings section: incomplete decision logging (disruption),
+   arithmetic outside tools (anomaly errors), the misleading write-error message for read-only
+   tools after parallel calculate_eoq calls, urgency-first allocation limits (budget), and
+   observed-vs-enforced injection resistance.
+3. Update the README (results summary, Colab warnings such as the pip dependency-resolver
+   message and Python 3.13 in Colab, and the PEN-BLU/PENS mismatch) and mark all live steps
+   as completed.
+4. Confirm inventory_agent.ipynb is still cleared and contains no secrets.
+5. Record this request in prompt.md as the next version with an [UPDATED / vN] marker.
+Do not run any git commands.
+
+[UPDATED / v12 – 2026-11-29]: Recorded the request to verify the persistence transcript, notebook and project files before upload.
+
+## Persistence transcript and final checks request
+
+I pasted the raw persistence follow-up output into colab_run_log.md (Persistence demo ->
+Output). Please:
+
+1. Update SCENARIO_REPORT.md and README.md so the persistence demonstration is described as
+   observed from the logged transcript (follow-up answered from the restored injection thread,
+   no tool calls, no new orders), instead of "user-reported".
+2. Remove or update stale stage-2/3 sentences in the README Tests section (for example
+   "Future graph tests will use a scripted or fake model" and the earlier note about 12 active
+   products before running scenarios), so the README reflects the final state.
+3. Validate the cleared notebook without installing anything: parse it as JSON, confirm every
+   code cell compiles, confirm no outputs or execution counts, and confirm it matches the
+   output of generate_notebook.py. Report the result.
+4. Final pre-upload check of all project files (including colab_run_log.md and
+   SCENARIO_REPORT.md): no credentials, keys, passwords or PostgreSQL URIs with passwords.
+5. Record this request in prompt.md as the next version with an [UPDATED / vN] marker.
+Do not run any git commands.
+
+[UPDATED / v13 – 2026-11-29]: Recorded the final GitHub upload request for EX5.
+
+## Final GitHub upload of EX5
+
+Final upload of homework 5. I explicitly approve this single commit + push of the folder
+langgraph/HM/EX5 only.
+
+0. Before staging: in README.md line "The service and future agent use..." remove the word
+   "future" (the agent now exists). Record this final request in prompt.md as the next
+   version with an [UPDATED / vN – YYYY-MM-DD] marker and a Changelog entry
+   ("Final GitHub upload of EX5").
+1. Run git with the repository root ("AI agents", three levels up) as the working directory;
+   request elevated access if the sandbox blocks it. Report the branch, remote URL (no tokens)
+   and `git status --short`. Do not touch changes outside langgraph/HM/EX5.
+2. Verify ignores: `git check-ignore -v langgraph/HM/EX5/.env langgraph/HM/EX5/.venv`.
+3. Stage only the homework folder: `git add langgraph/HM/EX5`, then list staged files with
+   `git diff --cached --name-only`.
+4. STOP and unstage (`git reset langgraph/HM/EX5`) if the staged list contains a .env file
+   (only .env.example is allowed), anything under .venv/, .idea/, .vscode/, __pycache__/,
+   .pytest_cache/, files outside langgraph/HM/EX5, any file with secrets, or if
+   inventory_agent.ipynb has saved outputs. Report what you found.
+5. If all checks pass, commit with the message
+   "EX5: scenario results, report and final documentation" and push to the current branch.
+6. Never force-push, rewrite history, change git config, or commit other folders.
+7. Report: the staged file list, the commit hash, the branch, the GitHub URL of the folder
+   (https://github.com/<user>/<repo>/tree/<branch>/langgraph/HM/EX5) and the
+   "Open in Colab" URL of the notebook.
+
 ## Changelog
 
 - v1 — 2026-11-28: Recorded the setup prompt and project conventions.
@@ -499,3 +571,6 @@ H. Repository context: this project folder is langgraph/HM/EX5 inside a single c
 - v8 — 2026-11-29: Recorded Stage 3 and its supplementary instructions.
 - v9 — 2026-11-29: Recorded the single-graph and audit migration correction.
 - v10 — 2026-11-29: Recorded Stage 4 and its supplementary instructions.
+- v11 — 2026-11-29: Recorded the live results documentation request.
+- v12 — 2026-11-29: Recorded the persistence transcript and final-check request.
+- v13 — 2026-11-29: Final GitHub upload of EX5.
