@@ -1,0 +1,31 @@
+{
+  "method": "urgency-first heuristic; not a global optimum",
+  "budget_remaining": "20000.00",
+  "planned_total": "2881.60",
+  "orders": [
+    {
+      "supplier": "West Supply",
+      "lines": [
+        {
+          "sku": "PAPER",
+          "quantity": 511,
+          "unit_price": "5.60"
+        }
+      ],
+      "merchandise": "2861.60",
+      "order_fee": "20.00",
+      "shipping": "0.00",
+      "total": "2881.60",
+      "analysis": [
+        {
+          "sku": "PAPER",
+          "due": "2026-03-04",
+          "gap": false,
+          "evidence": null,
+          "message_id": null
+        }
+      ]
+    }
+  ],
+  "notes": []
+}
