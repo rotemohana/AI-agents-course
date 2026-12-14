@@ -1,0 +1,37 @@
+# Library Scout
+
+A LangGraph agent reviews GitHub libraries using hosted DeepWiki and Tavily MCP tools and traces runs in LangSmith. Conversation history persists in memory during the runtime.
+
+## Files and graph
+
+The notebook contains implementation and tests; prompt.md records the specification; traces.md holds trace placeholders. The graph is `START → agent → tools_condition → tools → agent … → END`: the condition routes to tools when requested, otherwise to END. State holds messages only. MemorySaver and a shared thread_id preserve context for follow-ups; separate thread IDs isolate conversations in the runtime. Each run has a recursion limit of 16.
+
+## Tools
+
+| Server | Tool | Kept/dropped | Reason |
+| --- | --- | --- | --- |
+| DeepWiki | ask_question | Kept | Targeted repository questions. |
+| DeepWiki | read_wiki_structure | Kept | Inspect main architecture and structure. |
+| DeepWiki | read_wiki_contents | Dropped | Fetches an entire wiki and can consume too many tokens. |
+| Tavily | tavily_search | Kept | Find recent releases, news and security information. |
+| Tavily | tavily_extract | Kept | Read targeted source pages. |
+| Tavily | tavily_crawl | Dropped | Broad crawling is unnecessary and potentially expensive. |
+| Tavily | tavily_map | Dropped | Site mapping is unnecessary for targeted reviews. |
+| Tavily | tavily_research | Dropped | Research is unnecessary and potentially expensive. |
+
+The notebook lists discovered tools and stops if expected names differ. Inspect and adjust them if needed. No custom tools are defined.
+
+## Run
+
+Upload the notebook to Colab. Add OPENAI_API_KEY, TAVILY_API_KEY, and LANGSMITH_API_KEY in Colab Secrets and grant notebook access; run cells in order. Outside Colab, set environment variables or use a local .env with simple KEY=value lines. Tracing uses project library-scout. Runs use paid APIs; restarting the runtime clears conversation memory.
+
+## Tests
+
+1. langchain-ai/langgraph and a CrewAI follow-up in the same thread.
+2. httpx: discover and identify the repository.
+3. pymupdf/PyMuPDF: verify its licence and the Avoid rule.
+4. pita-labs/internal-billing-service: inaccessible repository and no verdict.
+5. Pizza request: refuse without tool calls.
+6. astral-sh/uv: expect Try first only if its current licence, version and release date still qualify.
+
+Inspect LangSmith traces and complete traces.md. Budgets and verdict rules are model instructions, not programmatic guarantees. Review traces before sharing public links.
