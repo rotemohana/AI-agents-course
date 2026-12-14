@@ -6,11 +6,15 @@ A LangGraph agent reviews GitHub libraries using hosted DeepWiki and Tavily MCP 
 
 The notebook contains implementation and tests; prompt.md records the specification; traces.md holds trace placeholders. The graph is `START → agent → tools_condition → tools → agent … → END`: the condition routes to tools when requested, otherwise to END. State holds messages only. MemorySaver and a shared thread_id preserve context for follow-ups; separate thread IDs isolate conversations in the runtime. Each run has a recursion limit of 16.
 
+## Verdict rules
+
+A licence is allowed if MIT or Apache-2.0 is an available option, including a dual/multi licence such as MIT OR Apache-2.0. AGPL OR commercial is not allowed. If DeepWiki cannot see a repository, the agent gives no verdict. Otherwise, a disallowed licence or no release in 12 months means Avoid; an allowed, recently released project that is pre-1.0 or has an unfixed security issue is Try first; otherwise it is Adopt.
+
 ## Tools
 
 | Server | Tool | Kept/dropped | Reason |
 | --- | --- | --- | --- |
-| DeepWiki | ask_question | Kept | Targeted repository questions. |
+| DeepWiki | ask_wiki_question | Kept | Targeted repository questions. |
 | DeepWiki | read_wiki_structure | Kept | Inspect main architecture and structure. |
 | DeepWiki | read_wiki_contents | Dropped | Fetches an entire wiki and can consume too many tokens. |
 | Tavily | tavily_search | Kept | Find recent releases, news and security information. |

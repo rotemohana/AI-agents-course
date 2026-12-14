@@ -119,3 +119,11 @@ assignment as headings with empty answer slots. Do not invent answers or numbers
 [UPDATED / v2] Copy the four question groups from section 4 verbatim into traces.md with empty answers; retain public Share link placeholders for A–C only.
 
 [UPDATED / v2] Expand notebook Markdown with the story rules, tool selection table, graph sketch, state and memory, ordered verdict rules, and expected outcomes before every test. Update README with the graph sketch and tool table. Check JSON validity, empty outputs, unchanged code cells, and absence of keys and keyed Tavily URLs.
+
+[UPDATED / v3] v3: replaced DeepWiki ask_question with ask_wiki_question in the tool selection and documentation. Reason: the first Colab run's live tool list showed the actual name.
+
+[UPDATED / v3] v3: allow dual/multi licences when MIT or Apache-2.0 is an available option, and reject AGPL OR commercial. Reason: test 6 incorrectly returned Avoid for MIT OR Apache-2.0 under the earlier exact-match rule.
+
+[UPDATED / v3] v3: require DeepWiki confirmation before Tavily research, with one search allowed first for bare names, and stop on an inaccessible repository. Reason: test 4's trace showed both servers called in parallel before DeepWiki returned.
+
+[UPDATED / v3] v3: instruct a hard limit of six calls per review, basic search unless it fails, and no invented versions in search queries. Reason: test 3's trace showed eight calls and an invented version in a query.
